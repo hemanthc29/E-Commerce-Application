@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog - NexusMart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shopping-bag"></i> <span>NexusMart</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="products.html" class="active"><i class="fas fa-store"></i> Products</a></li>
+                <li><a href="orders.html"><i class="fas fa-truck"></i> Orders</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                <li>
+                    <a href="cart.html" class="cart-icon-wrap">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span class="badge" id="cartBadge">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div style="display:flex; align-items:center; gap: 14px;">
+                <div id="navUserDisplay"></div>
+                <button class="theme-toggle" id="themeToggleBtn"><i class="fas fa-sun"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Product Catalog</h1>
+            <p>Explore flagship items across electronics, apparel, furniture & gaming</p>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="filter-bar">
+            <div class="filter-group" style="flex: 1; min-width: 260px;">
+                <i class="fas fa-search" style="color:var(--text-muted);"></i>
+                <input type="text" id="searchInput" placeholder="Search product name, brand or specs..." style="width: 100%;" />
+            </div>
+
+            <div class="filter-group">
+                <label for="categoryFilter"><i class="fas fa-filter"></i> Category:</label>
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="sortSelect"><i class="fas fa-sort-amount-down"></i> Sort:</label>
+                <select id="sortSelect">
+                    <option value="">Featured</option>
+                    <option value="low-high">Price: Low to High</option>
+                    <option value="high-low">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Products Catalog Grid -->
+        <div class="products-grid" id="productsCatalogContainer" style="margin-bottom: 64px;">
+            <!-- Dynamically Rendered -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-bottom">
+            &copy; 2026 NexusMart E-Commerce Application. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

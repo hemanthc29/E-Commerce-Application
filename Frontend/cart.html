@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - NexusMart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shopping-bag"></i> <span>NexusMart</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="products.html"><i class="fas fa-store"></i> Products</a></li>
+                <li><a href="orders.html"><i class="fas fa-truck"></i> Orders</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                <li>
+                    <a href="cart.html" class="active cart-icon-wrap">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span class="badge" id="cartBadge">0</span>
+                    </a>
+                </li>
+            </ul>
+            <div style="display:flex; align-items:center; gap: 14px;">
+                <div id="navUserDisplay"></div>
+                <button class="theme-toggle" id="themeToggleBtn"><i class="fas fa-sun"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Shopping Cart</h1>
+            <p>Review and modify items in your bag before proceeding to checkout</p>
+        </div>
+
+        <div class="cart-layout">
+            <!-- Left: Table of Cart Items -->
+            <div class="cart-table-card">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product Information</th>
+                            <th>Unit Price</th>
+                            <th>Quantity</th>
+                            <th>Total Price</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartTableBody">
+                        <!-- Dynamically Rendered by script.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Right: Dynamic Order Summary Card -->
+            <div id="cartSummaryContainer">
+                <!-- Dynamically Rendered by script.js -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 NexusMart E-Commerce Platform. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

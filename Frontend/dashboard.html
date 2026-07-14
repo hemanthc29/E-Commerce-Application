@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard & Administration - NexusMart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shopping-bag"></i> <span>NexusMart</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="products.html"><i class="fas fa-store"></i> Products</a></li>
+                <li><a href="orders.html"><i class="fas fa-truck"></i> Orders</a></li>
+                <li><a href="dashboard.html" class="active"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                <li>
+                    <a href="cart.html" class="cart-icon-wrap">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span class="badge" id="cartBadge">0</span>
+                    </a>
+                </li>
+            </ul>
+            <div style="display:flex; align-items:center; gap: 14px;">
+                <div id="navUserDisplay"></div>
+                <button class="theme-toggle" id="themeToggleBtn"><i class="fas fa-sun"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Customer Analytics & Admin Control Portal</h1>
+            <p>Monitor customer metrics and manage database records via Django REST APIs</p>
+        </div>
+
+        <!-- Metrics Glow Cards -->
+        <div class="metrics-row">
+            <div class="metric-card-glow">
+                <div class="metric-icon-wrap" style="background:var(--accent-light); color:var(--accent-primary);"><i class="fas fa-shopping-bag"></i></div>
+                <div>
+                    <div class="metric-number" id="statTotalOrders">0</div>
+                    <div class="metric-subtitle">Total System Orders</div>
+                </div>
+            </div>
+
+            <div class="metric-card-glow">
+                <div class="metric-icon-wrap" style="background:var(--warning-bg); color:var(--warning);"><i class="fas fa-shipping-fast"></i></div>
+                <div>
+                    <div class="metric-number" id="statActiveOrders">0</div>
+                    <div class="metric-subtitle">Active In-Transit Orders</div>
+                </div>
+            </div>
+
+            <div class="metric-card-glow">
+                <div class="metric-icon-wrap" style="background:var(--success-bg); color:var(--success);"><i class="fas fa-check-circle"></i></div>
+                <div>
+                    <div class="metric-number" id="statDeliveredOrders">0</div>
+                    <div class="metric-subtitle">Completed Deliveries</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Segmented Tab Navigation Pills -->
+        <div class="segmented-nav">
+            <button class="nav-pill active" id="tabBtn_products" onclick="switchAdminTab('products')"><i class="fas fa-box"></i> Products Inventory</button>
+            <button class="nav-pill" id="tabBtn_categories" onclick="switchAdminTab('categories')"><i class="fas fa-tags"></i> Categories</button>
+            <button class="nav-pill" id="tabBtn_orders" onclick="switchAdminTab('orders')"><i class="fas fa-receipt"></i> Orders Management</button>
+            <button class="nav-pill" id="tabBtn_customers" onclick="switchAdminTab('customers')"><i class="fas fa-users"></i> Registered Customers</button>
+        </div>
+
+        <!-- Tab 1: Products Management -->
+        <div class="tab-content" id="tab_products" style="display:block; margin-bottom: 64px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+                <h3 style="font-size:1.3rem;">Product Catalog Database</h3>
+                <button class="btn-primary" onclick="document.getElementById('addProductModal').classList.add('show')"><i class="fas fa-plus"></i> Add New Product</button>
+            </div>
+            <div class="admin-card-table">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width:10%;">ID</th>
+                            <th style="width:25%;">Product Name</th>
+                            <th style="width:15%;">Category</th>
+                            <th style="width:15%;">Brand</th>
+                            <th style="width:15%;">Price</th>
+                            <th style="width:10%;">Stock</th>
+                            <th style="width:10%;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminProductsTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab 2: Categories Management -->
+        <div class="tab-content" id="tab_categories" style="display:none; margin-bottom: 64px;">
+            <div style="margin-bottom: 20px;">
+                <h3 style="font-size:1.3rem;">Categories Database</h3>
+            </div>
+            <div class="admin-card-table">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width:15%;">ID</th>
+                            <th style="width:30%;">Category Name</th>
+                            <th style="width:40%;">Description</th>
+                            <th style="width:15%;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminCategoriesTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab 3: Orders Management -->
+        <div class="tab-content" id="tab_orders" style="display:none; margin-bottom: 64px;">
+            <div style="margin-bottom: 20px;">
+                <h3 style="font-size:1.3rem;">Order Processing & Status Updates</h3>
+            </div>
+            <div class="admin-card-table">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width:12%;">Order ID</th>
+                            <th style="width:22%;">Customer Name</th>
+                            <th style="width:16%;">Total Amount</th>
+                            <th style="width:20%;">Payment Details</th>
+                            <th style="width:18%;">Delivery Status</th>
+                            <th style="width:12%;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminOrdersTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab 4: Customers Management -->
+        <div class="tab-content" id="tab_customers" style="display:none; margin-bottom: 64px;">
+            <div style="margin-bottom: 20px;">
+                <h3 style="font-size:1.3rem;">Customer Database</h3>
+            </div>
+            <div class="admin-card-table">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width:10%;">ID</th>
+                            <th style="width:20%;">Full Name</th>
+                            <th style="width:25%;">Email</th>
+                            <th style="width:15%;">Phone</th>
+                            <th style="width:20%;">Address</th>
+                            <th style="width:10%;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminCustomersTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Adding New Product -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="document.getElementById('addProductModal').classList.remove('show')">&times;</span>
+            <h3 style="margin-bottom:20px; font-size:1.3rem;">Add New Product into Inventory</h3>
+            <form onsubmit="handleAddProductFormSubmit(event)">
+                <div class="form-group">
+                    <label>Product ID</label>
+                    <input type="number" name="product_id" placeholder="e.g. 307" required />
+                </div>
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" name="product_name" placeholder="e.g. Smart Watch" required />
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" name="category" placeholder="e.g. Electronics" required />
+                </div>
+                <div class="form-group">
+                    <label>Brand</label>
+                    <input type="text" name="brand" placeholder="e.g. FitPro" required />
+                </div>
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" name="price" step="0.01" placeholder="4999" required />
+                </div>
+                <div class="form-group">
+                    <label>Stock Quantity</label>
+                    <input type="number" name="stock" placeholder="30" required />
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" name="image_url" placeholder="https://..." />
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" rows="2" placeholder="Product details & specs"></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">Create Product</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 NexusMart E-Commerce Platform. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

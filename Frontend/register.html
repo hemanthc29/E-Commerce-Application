@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Registration - NexusMart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shopping-bag"></i> <span>NexusMart</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="products.html"><i class="fas fa-store"></i> Products</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggleBtn"><i class="fas fa-sun"></i></button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="form-card">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <h2>Create Your Customer Account</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Register to place orders, save items, and track deliveries</p>
+            </div>
+
+            <form id="registerForm" onsubmit="event.preventDefault(); handleRegistration();">
+                <div class="form-group">
+                    <label for="regId">Customer ID (Auto-Generated if empty)</label>
+                    <input type="number" id="regId" placeholder="e.g. 102" />
+                </div>
+
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" required placeholder="Enter full name" />
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" required placeholder="name@domain.com" />
+                </div>
+
+                <div class="form-group">
+                    <label for="regPhone">Phone Number</label>
+                    <input type="text" id="regPhone" required placeholder="10-digit mobile number" />
+                </div>
+
+                <div class="form-group">
+                    <label for="regAddress">Delivery Address</label>
+                    <textarea id="regAddress" rows="3" required placeholder="Street address, City, Pincode"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" required placeholder="Set password" />
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
+                    Register Customer Account <i class="fas fa-user-plus"></i>
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 24px; font-size: 0.9rem; color: var(--text-muted);">
+                Already have an account? <a href="login.html" style="color: var(--accent-primary); font-weight: 600;">Log in here</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        async function handleRegistration() {
+            const customerData = {
+                customer_id: parseInt(document.getElementById('regId').value) || (100 + Date.now() % 1000),
+                full_name: document.getElementById('regName').value,
+                email: document.getElementById('regEmail').value,
+                phone: document.getElementById('regPhone').value,
+                address: document.getElementById('regAddress').value,
+                password: document.getElementById('regPassword').value
+            };
+            
+            try {
+                const res = await apiFetch('/customers/add/', 'POST', customerData);
+                showToast(res.message || 'Registration successful!', 'success');
+                localStorage.setItem('currentUser', JSON.stringify(customerData));
+                setTimeout(() => window.location.href = 'login.html', 1500);
+            } catch (err) {
+                showToast('Registration failed. Check backend APIs.', 'error');
+            }
+        }
+    </script>
+</body>
+</html>
